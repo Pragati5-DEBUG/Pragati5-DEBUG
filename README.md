@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hero.jpg" alt="Pragati — LFX '26 Headlamp · Kubernetes" width="100%" />
+  <img src="assets/hero.jpg" width="100%" alt="Pragati — LFX '26 Headlamp · Kubernetes" />
 </div>
 
 <p align="center">
@@ -10,64 +10,48 @@
   <a href="https://github.com/Pragati5-DEBUG">GitHub</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://twitter.com/pragativ005">X</a>
-</p>
-
-<p align="center">
+  <br /><br />
   <a href="https://github.com/Pragati5-DEBUG?tab=repositories">
     <img src="https://img.shields.io/badge/OPEN_A_PR-C45C6A?style=for-the-badge&labelColor=2A1B4A&color=C45C6A" alt="Open a PR" />
   </a>
 </p>
 
+<div align="center">
+  <img src="assets/layer-pagoda.jpg" width="100%" alt="開源 — cloud-native open source" />
+</div>
+
 <p align="center">
-  <sub>灯 — lamp · light · Headlamp</sub>
+  Building tooling that makes cluster operations clearer — backup coverage, UI plugins, and backend hardening across the Headlamp ecosystem.<br />
+  I learn by shipping real PRs: reading the codebase, taking review, and tightening scope until it is merge-ready.
 </p>
 
----
-
 <div align="center">
-
-### 開源 · cloud-native open source
-
-Building tooling that makes cluster operations clearer — backup coverage, UI plugins, and backend hardening across the Headlamp ecosystem.
-
-I learn by shipping real PRs: reading the codebase, taking review, and tightening scope until it is merge-ready.
-
+  <img src="assets/layer-stairs.jpg" width="100%" alt="任務 — current quests" />
 </div>
 
----
+<p align="center">
+  <a href="https://github.com/kubernetes-sigs/headlamp"><strong>Headlamp</strong></a> — extracted and hardened <code>/externalproxy</code>. Strip credentials, allowlist redirects, generic error bodies. <a href="https://github.com/kubernetes-sigs/headlamp/pull/6516">PR #6516</a><br /><br />
+  <a href="https://github.com/headlamp-k8s/plugins/pull/877"><strong>Velero × Headlamp</strong></a> — read-only backup coverage panels on Deployment, StatefulSet, PVC, and Namespace pages. <a href="https://github.com/kubernetes-sigs/headlamp/issues/5198">#5198</a><br /><br />
+  <a href="https://github.com/volcano-sh"><strong>Volcano</strong></a> — dashboard and Headlamp plugin work<br /><br />
+  <a href="https://github.com/sktime/sktime"><strong>sktime</strong></a> — docs and base-framework contributions
+</p>
 
 <div align="center">
-
-## 任務 &nbsp; current quests
-
+  <img src="assets/layer-bridge.jpg" width="100%" alt="装備 — what I reach for" />
 </div>
 
-| | |
-| :--- | :--- |
-| **[Headlamp](https://github.com/kubernetes-sigs/headlamp)** | Kubernetes UI. Extracted and hardened `/externalproxy` — strip credentials, allowlist redirects, generic error bodies. [PR #6516](https://github.com/kubernetes-sigs/headlamp/pull/6516) |
-| **[Velero × Headlamp](https://github.com/headlamp-k8s/plugins/pull/877)** | Phase 1 plugin. Read-only **backup coverage panels** on Deployment, StatefulSet, PVC, and Namespace pages. [#5198](https://github.com/kubernetes-sigs/headlamp/issues/5198) |
-| **[Volcano](https://github.com/volcano-sh)** | Dashboard and Headlamp plugin work |
-| **[sktime](https://github.com/sktime/sktime)** | Docs and base-framework contributions |
-
----
+<p align="center">
+  Go · TypeScript · React · Kubernetes · Docker · Linux · Headlamp plugin SDK<br />
+  Backend services · proxy security · operators &amp; CRDs · contextual plugin UX
+</p>
 
 <div align="center">
-
-## 装備 &nbsp; what I reach for
-
-Go · TypeScript · React · Kubernetes · Docker · Linux · Headlamp plugin SDK
-
-Backend services, proxy security, operators & CRDs, contextual plugin UX.
-
+  <img src="assets/footer.jpg" width="100%" alt="地図 — contribution map" />
 </div>
 
----
-
-<div align="center">
-
-## 地図 &nbsp; contribution map
-
-</div>
+<p align="center">
+  <sub>地図 · contribution map</sub>
+</p>
 
 <!-- Galaga — auto-updated by .github/workflows/pacman.yml -->
 <p align="center">
@@ -78,10 +62,6 @@ Backend services, proxy security, operators & CRDs, contextual plugin UX.
   </picture>
 </p>
 
----
-
 <div align="center">
-  <img src="assets/footer.jpg" alt="Lantern at dusk" width="100%" />
-  <br />
-  <sub>The lantern stays lit. Open an issue or a PR if you want to build together.</sub>
+  <img src="assets/layer-lantern.jpg" width="100%" alt="灯 — the lantern stays lit" />
 </div>

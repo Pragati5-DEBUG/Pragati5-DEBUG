@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pragati · 灯</title>
+  <style>
+    :root {
+      --ink: #f7f2ec;
+      --dusk: #1a1028;
+      --rose: #c45c6a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--dusk);
+      font-family: "Segoe UI", Yu Gothic, sans-serif;
+    }
+    .scene {
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+    .card {
+      max-width: 40rem;
+      text-align: center;
+      padding: 2rem 2.25rem;
+      background: rgba(26, 16, 40, 0.48);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(247, 242, 236, 0.16);
+    }
+    .card h2 {
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      margin: 0 0 0.75rem;
+    }
+    .card p, .card li { line-height: 1.65; }
+    .card a { color: #f4c4b8; }
+    .card ul { list-style: none; padding: 0; margin: 0; text-align: left; }
+    .card li { margin: 0.85rem 0; }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, rgba(26,16,40,0.55), transparent);
+    }
+    nav a { color: var(--ink); text-decoration: none; margin-left: 1.25rem; }
+    .brand { letter-spacing: 0.28em; }
+    .cta {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.65rem 1.4rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+    }
+    .hero-copy {
+      margin-left: auto;
+      margin-right: 8vw;
+      text-align: right;
+      text-shadow: 0 2px 18px rgba(26, 16, 40, 0.45);
+    }
+    .hero-copy .kanji {
+      display: block;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.8;
+      color: rgba(196, 92, 106, 0.45);
+      font-weight: 700;
+    }
+    .hero-copy h1 {
+      margin: -2.5rem 0 0;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+    }
+    .hero-copy p {
+      letter-spacing: 0.22em;
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+    @media (max-width: 800px) {
+      .scene { background-attachment: scroll; min-height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Pragati</span>
+    <span>
+      <a href="https://github.com/kubernetes-sigs/headlamp">Headlamp</a>
+      <a href="https://github.com/vmware-tanzu/velero">Velero</a>
+      <a href="https://github.com/Pragati5-DEBUG">GitHub</a>
+      <a href="https://twitter.com/pragativ005">X</a>
+    </span>
+  </nav>
+
+  <section class="scene" style="background-image:url('assets/sky.jpg')">
+    <div class="hero-copy">
+      <span class="kanji">灯</span>
+      <h1>PRAGATI</h1>
+      <p>LFX '26 · HEADLAMP · KUBERNETES</p>
+    </div>
+  </section>
+
+  <section class="scene" style="background-image:url('assets/bg-pagoda.jpg')">
+    <div class="card">
+      <h2>開源</h2>
+      <p>Building tooling that makes cluster operations clearer — backup coverage, UI plugins, and backend hardening across the Headlamp ecosystem.</p>
+      <p>I learn by shipping real PRs: reading the codebase, taking review, and tightening scope until it is merge-ready.</p>
+    </div>
+  </section>
+
+  <section class="scene" style="background-image:url('assets/bg-stairs.jpg')">
+    <div class="card">
+      <h2>任務</h2>
+      <ul>
+        <li><a href="https://github.com/kubernetes-sigs/headlamp/pull/6516">Headlamp #6516</a> — extracted and hardened /externalproxy.</li>
+        <li><a href="https://github.com/headlamp-k8s/plugins/pull/877">Velero × Headlamp</a> — backup coverage panels.</li>
+        <li><a href="https://github.com/volcano-sh">Volcano</a> — dashboard and plugin work.</li>
+        <li><a href="https://github.com/sktime/sktime">sktime</a> — docs and base-framework contributions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" style="background-image:url('assets/bg-bridge.jpg')">
+    <div class="card">
+      <h2>装備</h2>
+      <p>Go · TypeScript · React · Kubernetes · Docker · Linux · Headlamp plugin SDK</p>
+      <p>Backend services · proxy security · operators &amp; CRDs · contextual plugin UX</p>
+    </div>
+  </section>
+
+  <section class="scene" style="background-image:url('assets/footer.jpg')">
+    <div class="card">
+      <h2>地図</h2>
+      <p>Scroll the GitHub profile for the contribution map. The valley keeps going.</p>
+    </div>
+  </section>
+
+  <section class="scene" style="background-image:url('assets/bg-lantern.jpg')">
+    <div class="card">
+      <h2>灯</h2>
+      <p>The lantern stays lit.</p>
+      <a class="cta" href="https://github.com/Pragati5-DEBUG">Open a PR</a>
+    </div>
+  </section>
+</body>
+</html>
