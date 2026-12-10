@@ -19,16 +19,26 @@
       font-family: "Segoe UI", Yu Gothic, sans-serif;
     }
     .scene {
+      position: relative;
+      isolation: isolate;
       min-height: 100vh;
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 4rem 1.5rem;
+      clip-path: inset(0);
+    }
+    .art {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
     .card {
+      position: relative;
+      z-index: 2;
       max-width: 40rem;
       text-align: center;
       padding: 2rem 2.25rem;
@@ -72,6 +82,8 @@
       font-size: 0.8rem;
     }
     .hero-copy {
+      position: relative;
+      z-index: 2;
       margin-left: auto;
       margin-right: 8vw;
       text-align: right;
@@ -83,6 +95,7 @@
       line-height: 0.8;
       color: rgba(196, 92, 106, 0.45);
       font-weight: 700;
+      animation: breathe 6s ease-in-out infinite;
     }
     .hero-copy h1 {
       margin: -2.5rem 0 0;
@@ -95,8 +108,83 @@
       font-size: 0.85rem;
       opacity: 0.92;
     }
+    @keyframes breathe {
+      0%, 100% { color: rgba(196, 92, 106, 0.32); transform: scale(1); }
+      50% { color: rgba(196, 92, 106, 0.58); transform: scale(1.03); }
+    }
+    .glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse at 70% 60%, rgba(244, 162, 97, 0.18), transparent 46%);
+      animation: lamp 4.5s ease-in-out infinite;
+    }
+    @keyframes lamp {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .mist {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(247, 242, 236, 0.08), transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(196, 92, 106, 0.08), transparent 45%);
+      animation: mist 14s ease-in-out infinite alternate;
+    }
+    @keyframes mist {
+      from { opacity: 0.35; transform: translate3d(-1%, 0, 0); }
+      to { opacity: 0.8; transform: translate3d(1.5%, 1%, 0); }
+    }
+    .petals {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .petals i {
+      position: absolute;
+      top: -12%;
+      width: 11px;
+      height: 8px;
+      background: linear-gradient(135deg, #f7d0d8, #e8a0b0);
+      border-radius: 80% 0 70% 30%;
+      opacity: 0.78;
+      animation: fall linear infinite;
+      box-shadow: 0 0 8px rgba(232, 160, 176, 0.35);
+    }
+    .petals i:nth-child(1)  { left: 6%;  animation-duration: 14s; animation-delay: 0s; }
+    .petals i:nth-child(2)  { left: 14%; animation-duration: 18s; animation-delay: -3s; width: 8px; height: 6px; }
+    .petals i:nth-child(3)  { left: 22%; animation-duration: 12s; animation-delay: -6s; }
+    .petals i:nth-child(4)  { left: 31%; animation-duration: 16s; animation-delay: -2s; width: 13px; }
+    .petals i:nth-child(5)  { left: 39%; animation-duration: 20s; animation-delay: -8s; }
+    .petals i:nth-child(6)  { left: 48%; animation-duration: 13s; animation-delay: -4s; width: 7px; height: 6px; }
+    .petals i:nth-child(7)  { left: 57%; animation-duration: 17s; animation-delay: -1s; }
+    .petals i:nth-child(8)  { left: 66%; animation-duration: 15s; animation-delay: -7s; width: 12px; }
+    .petals i:nth-child(9)  { left: 74%; animation-duration: 19s; animation-delay: -5s; }
+    .petals i:nth-child(10) { left: 82%; animation-duration: 11s; animation-delay: -9s; width: 8px; }
+    .petals i:nth-child(11) { left: 90%; animation-duration: 16s; animation-delay: -2.5s; }
+    .petals i:nth-child(12) { left: 96%; animation-duration: 21s; animation-delay: -11s; width: 10px; }
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      8% { opacity: 0.8; }
+      100% {
+        transform: translate3d(-80px, 115vh, 0) rotate(420deg);
+        opacity: 0.15;
+      }
+    }
     @media (max-width: 800px) {
-      .scene { background-attachment: scroll; min-height: 70vh; }
+      .scene { min-height: 70vh; }
+      .art { position: absolute; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .petals i, .mist, .glow, .hero-copy .kanji { animation: none; }
     }
   </style>
 </head>
@@ -111,7 +199,14 @@
     </span>
   </nav>
 
-  <section class="scene" style="background-image:url('assets/sky.jpg')">
+  <div class="mist" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <section class="scene">
+    <div class="art" style="background-image:url('assets/sky.jpg')"></div>
     <div class="hero-copy">
       <span class="kanji">灯</span>
       <h1>PRAGATI</h1>
@@ -119,7 +214,9 @@
     </div>
   </section>
 
-  <section class="scene" style="background-image:url('assets/bg-pagoda.jpg')">
+  <section class="scene">
+    <div class="art" style="background-image:url('assets/bg-pagoda.jpg')"></div>
+    <div class="glow" aria-hidden="true"></div>
     <div class="card">
       <h2>開源</h2>
       <p>Building tooling that makes cluster operations clearer — backup coverage, UI plugins, and backend hardening across the Headlamp ecosystem.</p>
@@ -127,7 +224,8 @@
     </div>
   </section>
 
-  <section class="scene" style="background-image:url('assets/bg-stairs.jpg')">
+  <section class="scene">
+    <div class="art" style="background-image:url('assets/bg-stairs.jpg')"></div>
     <div class="card">
       <h2>任務</h2>
       <ul>
@@ -139,7 +237,8 @@
     </div>
   </section>
 
-  <section class="scene" style="background-image:url('assets/bg-bridge.jpg')">
+  <section class="scene">
+    <div class="art" style="background-image:url('assets/bg-bridge.jpg')"></div>
     <div class="card">
       <h2>装備</h2>
       <p>Go · TypeScript · React · Kubernetes · Docker · Linux · Headlamp plugin SDK</p>
@@ -147,14 +246,17 @@
     </div>
   </section>
 
-  <section class="scene" style="background-image:url('assets/footer.jpg')">
+  <section class="scene">
+    <div class="art" style="background-image:url('assets/footer.jpg')"></div>
     <div class="card">
       <h2>地図</h2>
       <p>Scroll the GitHub profile for the contribution map. The valley keeps going.</p>
     </div>
   </section>
 
-  <section class="scene" style="background-image:url('assets/bg-lantern.jpg')">
+  <section class="scene">
+    <div class="art" style="background-image:url('assets/bg-lantern.jpg')"></div>
+    <div class="glow" aria-hidden="true"></div>
     <div class="card">
       <h2>灯</h2>
       <p>The lantern stays lit.</p>
