@@ -1,5 +1,9 @@
 <div align="center">
-  <img src="assets/hero.jpg" width="100%" alt="Pragati — LFX '26 Headlamp · Kubernetes" />
+  <a href="https://pragati5-debug.github.io/Pragati5-DEBUG/">
+    <img src="assets/hero-motion.gif" width="100%" alt="Pragati — LFX '26 Headlamp · Kubernetes" />
+  </a>
+  <br />
+  <sub><a href="https://pragati5-debug.github.io/Pragati5-DEBUG/">Open the full motion site</a></sub>
 </div>
 
 <p align="center">
