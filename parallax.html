@@ -5,190 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pragati · 灯</title>
   <style>
-    :root {
-      --ink: #f7f2ec;
-      --dusk: #1a1028;
-      --rose: #c45c6a;
-    }
+    :root { --ink:#f7f2ec; --dusk:#1a1028; --rose:#c45c6a; --gold:#f4c4b8; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--dusk);
-      font-family: "Segoe UI", Yu Gothic, sans-serif;
+    body { margin: 0; color: var(--ink); background: var(--dusk); font-family: "Segoe UI", Yu Gothic, sans-serif; }
+    body.is-booting { overflow: hidden; }
+    a { color: var(--gold); }
+    .intro {
+      position: fixed; inset: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--dusk); pointer-events: none;
+      animation: curtain 1.6s ease 0.9s forwards;
     }
-    .scene {
-      position: relative;
-      isolation: isolate;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 1.5rem;
-      clip-path: inset(0);
-    }
-    .art {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    .card {
-      position: relative;
-      z-index: 2;
-      max-width: 40rem;
-      text-align: center;
-      padding: 2rem 2.25rem;
-      background: rgba(26, 16, 40, 0.48);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(247, 242, 236, 0.16);
-    }
-    .card h2 {
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      margin: 0 0 0.75rem;
-    }
-    .card p, .card li { line-height: 1.65; }
-    .card a { color: #f4c4b8; }
-    .card ul { list-style: none; padding: 0; margin: 0; text-align: left; }
-    .card li { margin: 0.85rem 0; }
+    .intro span { font-size: clamp(3.5rem, 10vw, 7rem); color: rgba(196,92,106,0.85); animation: markIn 0.9s ease both; }
+    @keyframes markIn { from { opacity:0; transform:scale(0.86); filter:blur(8px); } to { opacity:1; transform:none; filter:none; } }
+    @keyframes curtain { to { opacity:0; visibility:hidden; } }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:none; } }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+    @keyframes titleIn { from { opacity:0; letter-spacing:0.8em; } to { opacity:1; letter-spacing:0.42em; } }
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      padding: 1rem 1.5rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      position: fixed; top:0; left:0; right:0; z-index:10;
+      display:flex; justify-content:space-between; padding:1rem 1.5rem;
+      font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase;
       background: linear-gradient(to bottom, rgba(26,16,40,0.55), transparent);
+      animation: fadeDown 0.9s ease 1.55s both;
     }
-    nav a { color: var(--ink); text-decoration: none; margin-left: 1.25rem; }
-    .brand { letter-spacing: 0.28em; }
+    nav a { color: var(--ink); text-decoration:none; margin-left:1.25rem; }
+    .brand { letter-spacing:0.28em; }
     .cta {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.65rem 1.4rem;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: 0.14em;
-      font-size: 0.8rem;
+      display:inline-block; margin-top:1.25rem; padding:0.7rem 1.5rem;
+      border:1px solid var(--ink); color:var(--ink); text-decoration:none;
+      letter-spacing:0.14em; font-size:0.8rem;
     }
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-      margin-left: auto;
-      margin-right: 8vw;
-      text-align: right;
-      text-shadow: 0 2px 18px rgba(26, 16, 40, 0.45);
+    .cta:hover { background: var(--ink); color: var(--dusk); }
+    .hero { position:relative; min-height:100vh; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .hero-art {
+      position:absolute; inset:-6%;
+      background: url("assets/sky.jpg") center/cover no-repeat;
+      transform: scale(1.08); will-change: transform;
     }
+    .hero-copy { position:relative; z-index:2; margin-left:auto; margin-right:8vw; text-align:right; text-shadow:0 2px 18px rgba(26,16,40,0.45); }
     .hero-copy .kanji {
-      display: block;
-      font-size: clamp(4rem, 12vw, 9rem);
-      line-height: 0.8;
-      color: rgba(196, 92, 106, 0.45);
-      font-weight: 700;
-      animation: breathe 6s ease-in-out infinite;
+      display:block; font-size:clamp(4rem,12vw,9rem); line-height:0.8;
+      color:rgba(196,92,106,0.45); font-weight:700;
+      animation: fadeUp 1s ease 1.7s both, breathe 6s ease-in-out 2.8s infinite;
     }
-    .hero-copy h1 {
-      margin: -2.5rem 0 0;
-      font-weight: 500;
-      letter-spacing: 0.42em;
-      font-size: clamp(2.2rem, 6vw, 4.2rem);
+    .hero-copy h1 { margin:-2.5rem 0 0.4rem; font-weight:500; letter-spacing:0.42em; font-size:clamp(2.2rem,6vw,4.2rem); animation: titleIn 1.15s ease 1.95s both; }
+    .hero-copy p { letter-spacing:0.22em; font-size:0.85rem; animation: fadeUp 0.9s ease 2.4s both; }
+    .hero-copy .cta { animation: fadeUp 0.9s ease 2.7s both; }
+    @keyframes breathe { 0%,100%{color:rgba(196,92,106,0.32)} 50%{color:rgba(196,92,106,0.58)} }
+    .split { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; background:#140c22; }
+    .split-copy, .split-art { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:5rem 8%; }
+    .kicker { letter-spacing:0.22em; text-transform:uppercase; color:var(--rose); font-size:0.75rem; margin-bottom:0.8rem; }
+    .split-copy h2 { font-weight:500; letter-spacing:0.08em; font-size:clamp(2rem,4.5vw,3.4rem); margin:0 0 1rem; line-height:1.1; }
+    .split-copy p { max-width:34rem; line-height:1.7; opacity:0.88; }
+    .split-art { padding:0; background-size:cover; background-position:center; }
+    .reveal { opacity:0; transform:translateY(36px); transition:0.9s ease; }
+    .reveal.is-in { opacity:1; transform:none; }
+    .deck-wrap {
+      min-height:100vh; background:linear-gradient(#1b1230,#2a1848);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:5rem 1.5rem; overflow:hidden;
     }
-    .hero-copy p {
-      letter-spacing: 0.22em;
-      font-size: 0.85rem;
-      opacity: 0.92;
+    .deck-wrap h2 { letter-spacing:0.2em; font-weight:500; margin:0 0 2.5rem; }
+    .deck { display:flex; gap:1.4rem; perspective:1400px; }
+    .quest {
+      width:210px; min-height:300px; padding:1.4rem 1.2rem;
+      background: radial-gradient(circle at 50% 28%, rgba(196,92,106,0.35), transparent 42%), linear-gradient(165deg,#3a2460,#1a1028 70%);
+      border:1px solid rgba(244,196,184,0.22); text-decoration:none; color:var(--ink);
+      transform:translateY(80px) rotateX(12deg); opacity:0;
+      transition: transform 0.8s cubic-bezier(.2,.8,.2,1), opacity 0.8s, box-shadow 0.3s;
+      box-shadow:0 20px 40px rgba(0,0,0,0.35);
     }
-    @keyframes breathe {
-      0%, 100% { color: rgba(196, 92, 106, 0.32); transform: scale(1); }
-      50% { color: rgba(196, 92, 106, 0.58); transform: scale(1.03); }
+    .deck.is-in .quest { opacity:1; transform:none; }
+    .deck.is-in .quest:nth-child(1) { transition-delay:0.05s; }
+    .deck.is-in .quest:nth-child(2) { transition-delay:0.18s; transform:translateY(-18px); }
+    .deck.is-in .quest:nth-child(3) { transition-delay:0.3s; }
+    .quest:hover { transform:translateY(-28px) rotateX(8deg) scale(1.04)!important; box-shadow:0 28px 50px rgba(196,92,106,0.25); }
+    .quest .mark { display:block; font-size:2.4rem; color:var(--rose); margin-bottom:2.2rem; }
+    .quest h3 { margin:0 0 0.5rem; letter-spacing:0.08em; font-weight:500; }
+    .quest p { margin:0; font-size:0.85rem; line-height:1.5; opacity:0.82; }
+    .close { position:relative; min-height:100vh; display:grid; grid-template-columns:1fr 1fr; background:#100a1c; }
+    .close-art { background:url("assets/bg-lantern.jpg") center/cover no-repeat; position:relative; }
+    .flies i { position:absolute; width:6px; height:6px; border-radius:50%; background:#f6e27a; box-shadow:0 0 12px #f6e27a; animation:fly 7s ease-in-out infinite; }
+    .flies i:nth-child(1) { left:58%; top:40%; }
+    .flies i:nth-child(2) { left:70%; top:55%; animation-delay:-2s; width:4px; height:4px; }
+    .flies i:nth-child(3) { left:64%; top:30%; animation-delay:-4s; }
+    .flies i:nth-child(4) { left:78%; top:48%; animation-delay:-1s; }
+    @keyframes fly { 0%,100%{transform:translate(0,0);opacity:.35} 50%{transform:translate(18px,-22px);opacity:1} }
+    .petals,.mist { position:fixed; inset:0; pointer-events:none; z-index:7; }
+    .mist { z-index:6; background:radial-gradient(ellipse at 20% 80%,rgba(247,242,236,.08),transparent 50%); animation:mist 14s ease-in-out infinite alternate; }
+    @keyframes mist { from{opacity:.35} to{opacity:.8} }
+    .petals { overflow:hidden; opacity:0; animation:fadeUp 1.2s ease 2.2s forwards; }
+    .petals i { position:absolute; top:-12%; width:11px; height:8px; background:linear-gradient(135deg,#f7d0d8,#e8a0b0); border-radius:80% 0 70% 30%; animation:fall linear infinite; }
+    .petals i:nth-child(1){left:6%; animation-duration:14s}
+    .petals i:nth-child(2){left:22%; animation-duration:18s; animation-delay:-3s}
+    .petals i:nth-child(3){left:40%; animation-duration:12s; animation-delay:-6s}
+    .petals i:nth-child(4){left:58%; animation-duration:16s; animation-delay:-2s}
+    .petals i:nth-child(5){left:74%; animation-duration:20s; animation-delay:-8s}
+    .petals i:nth-child(6){left:90%; animation-duration:13s; animation-delay:-4s}
+    @keyframes fall { 0%{transform:translate3d(0,0,0) rotate(0);opacity:0} 8%{opacity:.8} 100%{transform:translate3d(-80px,115vh,0) rotate(420deg);opacity:.15} }
+    @media (max-width:800px) {
+      .split,.close { grid-template-columns:1fr; }
+      .split-art,.close-art { min-height:42vh; }
+      .split-copy { min-height:auto; padding:3.5rem 1.4rem; }
+      .deck { flex-wrap:wrap; justify-content:center; }
+      .hero-copy { margin:0 auto; text-align:center; }
     }
-    .glow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: radial-gradient(ellipse at 70% 60%, rgba(244, 162, 97, 0.18), transparent 46%);
-      animation: lamp 4.5s ease-in-out infinite;
-    }
-    @keyframes lamp {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-    .mist {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 6;
-      background:
-        radial-gradient(ellipse at 20% 80%, rgba(247, 242, 236, 0.08), transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(196, 92, 106, 0.08), transparent 45%);
-      animation: mist 14s ease-in-out infinite alternate;
-    }
-    @keyframes mist {
-      from { opacity: 0.35; transform: translate3d(-1%, 0, 0); }
-      to { opacity: 0.8; transform: translate3d(1.5%, 1%, 0); }
-    }
-    .petals {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 7;
-    }
-    .petals i {
-      position: absolute;
-      top: -12%;
-      width: 11px;
-      height: 8px;
-      background: linear-gradient(135deg, #f7d0d8, #e8a0b0);
-      border-radius: 80% 0 70% 30%;
-      opacity: 0.78;
-      animation: fall linear infinite;
-      box-shadow: 0 0 8px rgba(232, 160, 176, 0.35);
-    }
-    .petals i:nth-child(1)  { left: 6%;  animation-duration: 14s; animation-delay: 0s; }
-    .petals i:nth-child(2)  { left: 14%; animation-duration: 18s; animation-delay: -3s; width: 8px; height: 6px; }
-    .petals i:nth-child(3)  { left: 22%; animation-duration: 12s; animation-delay: -6s; }
-    .petals i:nth-child(4)  { left: 31%; animation-duration: 16s; animation-delay: -2s; width: 13px; }
-    .petals i:nth-child(5)  { left: 39%; animation-duration: 20s; animation-delay: -8s; }
-    .petals i:nth-child(6)  { left: 48%; animation-duration: 13s; animation-delay: -4s; width: 7px; height: 6px; }
-    .petals i:nth-child(7)  { left: 57%; animation-duration: 17s; animation-delay: -1s; }
-    .petals i:nth-child(8)  { left: 66%; animation-duration: 15s; animation-delay: -7s; width: 12px; }
-    .petals i:nth-child(9)  { left: 74%; animation-duration: 19s; animation-delay: -5s; }
-    .petals i:nth-child(10) { left: 82%; animation-duration: 11s; animation-delay: -9s; width: 8px; }
-    .petals i:nth-child(11) { left: 90%; animation-duration: 16s; animation-delay: -2.5s; }
-    .petals i:nth-child(12) { left: 96%; animation-duration: 21s; animation-delay: -11s; width: 10px; }
-    @keyframes fall {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-        opacity: 0;
-      }
-      8% { opacity: 0.8; }
-      100% {
-        transform: translate3d(-80px, 115vh, 0) rotate(420deg);
-        opacity: 0.15;
-      }
-    }
-    @media (max-width: 800px) {
-      .scene { min-height: 70vh; }
-      .art { position: absolute; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .petals i, .mist, .glow, .hero-copy .kanji { animation: none; }
+    @media (prefers-reduced-motion:reduce) {
+      * { animation:none!important; transition:none!important; }
+      .intro { display:none; }
+      .reveal,.quest { opacity:1; transform:none; }
     }
   </style>
 </head>
-<body>
+<body class="is-booting">
+  <div class="intro" aria-hidden="true"><span>灯</span></div>
   <nav>
     <span class="brand">Pragati</span>
     <span>
@@ -198,70 +130,75 @@
       <a href="https://twitter.com/pragativ005">X</a>
     </span>
   </nav>
-
   <div class="mist" aria-hidden="true"></div>
-  <div class="petals" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i><i></i>
-    <i></i><i></i><i></i><i></i><i></i><i></i>
-  </div>
+  <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <section class="scene">
-    <div class="art" style="background-image:url('assets/sky.jpg')"></div>
+  <section class="hero">
+    <div class="hero-art" id="heroArt"></div>
     <div class="hero-copy">
       <span class="kanji">灯</span>
       <h1>PRAGATI</h1>
       <p>LFX '26 · HEADLAMP · KUBERNETES</p>
+      <a class="cta" href="#quests">Open a PR</a>
     </div>
   </section>
 
-  <section class="scene">
-    <div class="art" style="background-image:url('assets/bg-pagoda.jpg')"></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="card">
-      <h2>開源</h2>
-      <p>Building tooling that makes cluster operations clearer — backup coverage, UI plugins, and backend hardening across the Headlamp ecosystem.</p>
-      <p>I learn by shipping real PRs: reading the codebase, taking review, and tightening scope until it is merge-ready.</p>
+  <section class="split">
+    <div class="split-copy reveal">
+      <div class="kicker">開源 · cloud-native</div>
+      <h2>A CLUSTER<br>OPERATOR'S CRAFT</h2>
+      <p>Building tooling that makes cluster operations clearer — backup coverage, UI plugins, and backend hardening across the Headlamp ecosystem. I learn by shipping real PRs: reading the codebase, taking review, and tightening scope until it is merge-ready.</p>
+    </div>
+    <div class="split-art" style="background-image:url('assets/bg-pagoda.jpg')"></div>
+  </section>
+
+  <section class="deck-wrap" id="quests">
+    <h2 class="reveal">任務 · CURRENT QUESTS</h2>
+    <div class="deck" id="deck">
+      <a class="quest" href="https://github.com/kubernetes-sigs/headlamp/pull/6516">
+        <span class="mark">灯</span>
+        <h3>Headlamp</h3>
+        <p>Hardened /externalproxy. Strip credentials, allowlist redirects.</p>
+      </a>
+      <a class="quest" href="https://github.com/headlamp-k8s/plugins/pull/877">
+        <span class="mark">守</span>
+        <h3>Velero</h3>
+        <p>Backup coverage panels on Deployment, StatefulSet, PVC, Namespace.</p>
+      </a>
+      <a class="quest" href="https://github.com/volcano-sh">
+        <span class="mark">峰</span>
+        <h3>Volcano</h3>
+        <p>Dashboard and Headlamp plugin work.</p>
+      </a>
     </div>
   </section>
 
-  <section class="scene">
-    <div class="art" style="background-image:url('assets/bg-stairs.jpg')"></div>
-    <div class="card">
-      <h2>任務</h2>
-      <ul>
-        <li><a href="https://github.com/kubernetes-sigs/headlamp/pull/6516">Headlamp #6516</a> — extracted and hardened /externalproxy.</li>
-        <li><a href="https://github.com/headlamp-k8s/plugins/pull/877">Velero × Headlamp</a> — backup coverage panels.</li>
-        <li><a href="https://github.com/volcano-sh">Volcano</a> — dashboard and plugin work.</li>
-        <li><a href="https://github.com/sktime/sktime">sktime</a> — docs and base-framework contributions.</li>
-      </ul>
+  <section class="close">
+    <div class="split-copy reveal">
+      <div class="kicker">灯 · the lantern stays lit</div>
+      <h2>BUILD<br>TOGETHER</h2>
+      <p>Go · TypeScript · React · Kubernetes · Docker · Headlamp plugin SDK. Backend services, proxy security, operators and contextual plugin UX.</p>
+      <a class="cta" href="https://github.com/Pragati5-DEBUG">GitHub</a>
+    </div>
+    <div class="close-art">
+      <div class="flies" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <section class="scene">
-    <div class="art" style="background-image:url('assets/bg-bridge.jpg')"></div>
-    <div class="card">
-      <h2>装備</h2>
-      <p>Go · TypeScript · React · Kubernetes · Docker · Linux · Headlamp plugin SDK</p>
-      <p>Backend services · proxy security · operators &amp; CRDs · contextual plugin UX</p>
-    </div>
-  </section>
-
-  <section class="scene">
-    <div class="art" style="background-image:url('assets/footer.jpg')"></div>
-    <div class="card">
-      <h2>地図</h2>
-      <p>Scroll the GitHub profile for the contribution map. The valley keeps going.</p>
-    </div>
-  </section>
-
-  <section class="scene">
-    <div class="art" style="background-image:url('assets/bg-lantern.jpg')"></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="card">
-      <h2>灯</h2>
-      <p>The lantern stays lit.</p>
-      <a class="cta" href="https://github.com/Pragati5-DEBUG">Open a PR</a>
-    </div>
-  </section>
+  <script>
+    window.addEventListener("load", () => setTimeout(() => document.body.classList.remove("is-booting"), 2400));
+    const art = document.getElementById("heroArt");
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / innerWidth - 0.5) * 24;
+      const y = (e.clientY / innerHeight - 0.5) * 16;
+      art.style.transform = "scale(1.08) translate(" + x + "px," + y + "px)";
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.28 });
+    document.querySelectorAll(".reveal, .deck").forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
