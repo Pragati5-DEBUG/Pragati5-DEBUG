@@ -2,14 +2,11 @@
 
 ### hey, i'm pragati
 
-LFX '26 mentee on [Headlamp](https://github.com/kubernetes-sigs/headlamp). I work on Kubernetes tooling — dashboard UX, backup coverage, and backend pieces that make cluster ops a little clearer.
+LFX '26 mentee on [Headlamp](https://github.com/kubernetes-sigs/headlamp). I make Kubernetes look less like a crime scene and more like a UI someone actually meant to use.
 
-Right now that looks like:
-- hardening Headlamp's `/externalproxy`
-- Velero backup panels in Headlamp plugins
-- Volcano dashboard and plugin work
+I read code, take review comments personally (then professionally), and merge things that used to scare me.
 
-I learn by shipping real PRs: reading the code, taking review, and tightening scope until it's merge-ready.
+If you see a PR with my name on it: I either fixed a bug or invented a new one. Coin flip.
 
 `Go` · `TypeScript` · `React` · `Kubernetes`
 
