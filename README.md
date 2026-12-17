@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="assets/cover.gif" width="400" alt="" />
+  <img src="assets/new.gif" width="400" alt="" />
 </div>
