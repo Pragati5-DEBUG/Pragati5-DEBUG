@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="assets/study-window.jpg" alt="Rainy window" />
+  <img src="assets/flowers.gif" alt="Flower in the wind" />
 </div>
