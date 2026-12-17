@@ -1,4 +1,4 @@
-<img align="right" width="260" src="assets/new.gif" alt="" />
+<img align="right" width="340" src="assets/new.gif" alt="" />
 
 ### hey, i'm pragati
 
