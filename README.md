@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="assets/flowers.gif" alt="Flower in the wind" />
+  <img src="assets/cover.gif" width="100%" alt="" />
 </div>
