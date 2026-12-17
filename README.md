@@ -1,1 +1,1 @@
-<img src="assets/banner.gif" width="100%" alt="Hi, I'm Pragati, a third-year B.Tech CS undergrad at NIT Hamirpur." />
+<img src="assets/together.gif" width="100%" alt="Hi, I'm Pragati, a third-year B.Tech CS undergrad at NIT Hamirpur." />
