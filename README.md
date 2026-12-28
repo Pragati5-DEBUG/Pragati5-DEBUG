@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/joined.gif" width="80%" alt="Hi, I'm Pragati, a third-year B.Tech CS undergrad at NIT Hamirpur." />
+  <img src="assets/intro-dandelion.gif" width="93.5%" alt="Hi, I'm Pragati, a third-year B.Tech CS undergrad at NIT Hamirpur." />
 </p>
 
 ### 🌼 What I'm working on
@@ -10,7 +10,7 @@
 ### 🌱 My tech stack
 
 <p align="center">
-  <img src="assets/flower-still.jpg" width="40.9%" alt="An orange flower and daisies against a blue sky" /><img src="assets/stack.jpg" width="39.1%" alt="My tech stack. Frontend: HTML, CSS, JavaScript, TypeScript, React, Flutter, Dart, Leaflet. Backend: Python, C, C++, Go, FastAPI, Gunicorn, SQL, SQLite, NoSQL. Testing and AI: Pytest, Gemini. Cloud and DevOps: Docker, Kubernetes, AWS, Git, GitHub." />
+  <img src="assets/flowers-light.gif" width="47.8%" alt="Animated wildflowers growing against a blue sky" /><img src="assets/stack.jpg" width="45.7%" alt="My tech stack. Frontend: HTML, CSS, JavaScript, TypeScript, React, Flutter, Dart, Leaflet. Backend: Python, C, C++, Go, FastAPI, Gunicorn, SQL, SQLite, NoSQL. Testing and AI: Pytest, Gemini. Cloud and DevOps: Docker, Kubernetes, AWS, Git, GitHub." />
 </p>
 
 ### 🐍 My contributions
