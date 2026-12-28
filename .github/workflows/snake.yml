@@ -24,7 +24,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#00D9FF&color_dots=#00D9FF20
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#f28c38&color_dots=#161b22,#5c4a1a,#94731f,#cf9f2b,#ffd257
 
       - name: Push to repository
         run: |
